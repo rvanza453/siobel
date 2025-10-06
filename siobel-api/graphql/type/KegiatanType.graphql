@@ -1,0 +1,33 @@
+type Kegiatan {
+    id: ID!
+    nama: String
+    sifat: Int
+    max_poin: Int
+    created_at: String
+    updated_at: String
+
+    indikator: Indikator @belongsTo
+    tipe_submisi: TipeSubmisi @belongsTo
+    submisi: [Submisi] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addKegiatan(
+        indikator_id: Int,
+        tipe_submisi_id: Int,
+        sifat: Int,
+        nama: String,
+        max_poin: Int
+    ): Kegiatan @create
+    updateKegiatan(
+        id: ID!,
+        indikator_id: Int,
+        tipe_submisi_id: Int,
+        sifat: Int,
+        nama: String,
+        max_poin: Int
+    ): Kegiatan @update
+    deleteKegiatan(
+        id:ID!
+    ): Kegiatan @delete
+}

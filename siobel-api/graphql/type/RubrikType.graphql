@@ -1,0 +1,21 @@
+type Rubrik {
+    id: ID!
+    keterangan: String
+    created_at: String
+    updated_at: String
+
+    indikator: [Indikator] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addRubrik(
+        keterangan: String!
+    ): Rubrik @create
+    updateRubrik(
+        id: ID!,
+        keterangan: String
+    ): Rubrik @update
+    deleteRubrik(
+        id:ID!
+    ): Rubrik @delete
+}

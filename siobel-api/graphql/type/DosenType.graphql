@@ -1,0 +1,28 @@
+type Dosen {
+    id:ID!
+    nama: String
+    nidn: String
+    created_at: String
+    updated_at: String
+
+    user: User @belongsTo
+    jurusan: Jurusan @belongsTo
+    kelas: [Kelas] @belongsToMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addDosen(
+        username: String
+        password: String @hash
+        nama: String
+        nidn: String
+    ): Dosen @field(resolver: "DosenMutator@create" method: "post")
+    updateDosen(
+        dosen_id: ID!
+        nama: String,
+        nidn: String,
+    ): Dosen @field(resolver: "DosenMutator@update" method: "post")
+    deleteDosen(
+        dosen_id:ID!
+    ): Boolean @field(resolver: "DosenMutator@delete")
+}

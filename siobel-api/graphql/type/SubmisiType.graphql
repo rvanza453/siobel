@@ -1,0 +1,68 @@
+type Submisi {
+    id: ID!
+    path: String
+    link: String
+    status: Int
+    nilai: Int
+    plagiasi: Int
+    created_at: String
+    updated_at: String
+
+    mahasiswa: Mahasiswa @belongsTo
+    kegiatan: Kegiatan @belongsTo
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateToken", "App\\Http\\Middleware\\ValidateDosen"]){
+    updateNilai(
+        submisi_id: Int!
+        kelas_id: Int
+        dosen_id: Int,
+        nilai: Int
+    ): Boolean @field(resolver: "NilaiMutator@updateNilai" method: "post")
+    kunciNilai(
+        mahasiswa_id: Int!
+        kelas_id: Int!
+        dosen_id: Int!
+    ): NilaiTotal @field(resolver: "NilaiMutator@kunciNilai" method: "post")
+    kunciKelas(
+        kelas_id: Int!
+        dosen_id: Int!
+    ): Boolean @field(resolver: "NilaiMutator@kunciKelas")
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateToken", "App\\Http\\Middleware\\ValidateMahasiswa"]){
+    addSubmisi(
+        kegiatan_id: Int!,
+        tipe_submisi_id: Int!,
+        path: String,
+        link: String
+    ): Submisi @field(resolver: "UploadMutator@create" method: "post")
+    updateSubmisi(
+        id: Int!
+        kegiatan_id: Int!,
+        tipe_submisi_id: Int!,
+        path: String,
+        link: String
+    ): Submisi @field(resolver: "UploadMutator@update" method: "post")
+    deleteSubmisi(
+        id: Int!
+    ): Boolean @field(resolver: "UploadMutator@delete")
+
+}
+
+extend type Mutation {
+    txtConvert(
+        npm: String,
+        kegiatan: Int,
+        mahasiswa_id: Int
+    ): Boolean @field(resolver: "UploadMutator@txtConvert")
+
+    getTextPDF(
+        path: [String]
+    ): [String] @field(resolver: "UploadMutator@getText")
+
+    hasil_plagiasi(
+        id: ID
+        plagiasi: Int
+    ): Submisi @update
+}

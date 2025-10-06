@@ -1,0 +1,8 @@
+type Role {
+    id: ID!
+    nama: String
+    created_at: String
+    updated_at: String
+
+    user: [User] @hasMany
+}

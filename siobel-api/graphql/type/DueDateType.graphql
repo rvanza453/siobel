@@ -1,0 +1,15 @@
+type DueDate {
+    id: ID!
+    role_id: Int
+    due_date: String
+    created_at: String
+    updated_at: String
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    updateDueDate(
+        id: ID!
+        role_id: Int
+        due_date: String
+    ): DueDate @update
+}

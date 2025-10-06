@@ -1,0 +1,17 @@
+type DosenKelas {
+    kelas_id: Int!
+    dosen_id: Int!
+    created_at: String
+    updated_at: String
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addDosenToKelas(
+        kelas_id: Int!
+        dosen_id: Int!
+    ): Boolean @field(resolver: "KelasMutator@addDosen")
+    deleteDosenFromKelas(
+        kelas_id: Int!
+        dosen_id: Int!
+    ): Boolean @field(resolver: "KelasMutator@deleteDosen")
+}

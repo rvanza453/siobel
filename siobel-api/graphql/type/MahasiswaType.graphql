@@ -1,0 +1,46 @@
+type Mahasiswa {
+    id:ID!
+    nama: String
+    npm: String
+    telp: String
+    created_at: String
+    updated_at: String
+
+    user: User @belongsTo
+    jurusan: Jurusan @belongsTo
+    kelas: Kelas @belongsTo
+    submisi: [Submisi] @hasMany
+    nilai_total: NilaiTotal @hasOne
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addMahasiswa(
+        username: String
+        password: String @hash
+        nama: String
+        npm: String
+        jurusan: Int
+    ): Mahasiswa @field(resolver: "MahasiswaMutator@create" method: "post")
+    updateMahasiswa(
+        mahasiswa_id: ID!
+        jurusan: Int,
+        nama: String,
+        npm: String,
+        phone: String,
+    ): Mahasiswa @field(resolver: "MahasiswaMutator@update" method: "post")
+    deleteMahasiswa(
+        mahasiswa_id:ID!
+    ): Boolean @field(resolver: "MahasiswaMutator@delete")
+
+    addMahasiswaToKelas(
+        id: ID!,
+        kelas_id: ID!
+    ): Boolean @field(resolver: "KelasMutator@addMahasiswa")
+    deleteMahasiswaFromKelas(
+        id: ID!,
+        kelas_id: ID!
+    ): Boolean @field(resolver: "KelasMutator@deleteMahasiswa")
+    truncateKelas(
+        kelas_id: ID!
+    ): Boolean @field(resolver: "KelasMutator@deleteAllMahasiswa")
+}

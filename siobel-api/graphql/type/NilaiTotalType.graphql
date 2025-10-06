@@ -1,0 +1,16 @@
+type NilaiTotal {
+    id: ID!
+    nilai_total: Int
+    created_at: String
+    updated_at: String
+
+    mahasiswa: Mahasiswa @belongsTo
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    kunciKeseluruhan(keyword: String!): Boolean @field(resolver: "NilaiMutator@kunciKeseluruhan")
+    
+    deleteNilaiTotal(
+        id:ID!
+    ): NilaiTotal @delete
+}

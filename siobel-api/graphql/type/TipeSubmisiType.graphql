@@ -1,0 +1,21 @@
+type TipeSubmisi {
+    id: ID!
+    nama: String
+    created_at: String
+    updated_at: String
+
+    kegiatan: [Kegiatan] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addTipeSubmisi(
+        nama: String!
+    ): TipeSubmisi @create
+    updateTipeSubmisi(
+        id: ID!,
+        nama: String
+    ): TipeSubmisi @update
+    deleteTipeSubmisi(
+        id:ID!
+    ): TipeSubmisi @delete
+}

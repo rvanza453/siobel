@@ -1,0 +1,29 @@
+type Kelas {
+    id: ID!
+    nama: String
+    created_at: String
+    updated_at: String
+
+    jurusan: Jurusan @belongsTo
+    dosen: [Dosen] @belongsToMany
+    mahasiswa: [Mahasiswa] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addKelas(
+        jurusan_id: String,
+        nama: String
+    ): Kelas @create
+    updateKelas(
+        id: ID!,
+        jurusan_id: String,
+        nama: String
+    ): Kelas @update
+    deleteKelas(
+        id: ID!
+    ): Kelas @delete
+
+    randomMahasiswa(
+        jurusan: [Int]
+    ): [Mahasiswa] @field(resolver: "KelasMutator@randomMahasiswa" method: "post")
+}

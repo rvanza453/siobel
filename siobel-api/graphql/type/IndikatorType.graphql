@@ -1,0 +1,24 @@
+type Indikator {
+    id: ID!
+    keterangan: String
+    created_at: String
+    updated_at: String
+
+    rubrik: Rubrik @belongsTo
+    kegiatan: [Kegiatan] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addIndikator(
+        rubrik_id: Int,
+        keterangan: String!
+    ): Indikator @create
+    updateIndikator(
+        id: ID!,
+        rubrik_id: Int,
+        Keterangan: String
+    ): Indikator @update
+    deleteIndikator(
+        id: ID!
+    ): Indikator @delete
+}

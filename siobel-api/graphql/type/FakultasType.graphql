@@ -1,0 +1,21 @@
+type Fakultas {
+    id: ID!
+    nama: String
+    created_at: String
+    updated_at: String
+
+    jurusan: [Jurusan] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addFakultas(
+        nama: String!
+    ): Fakultas @create
+    updateFakultas(
+        id: ID!,
+        nama: String
+    ): Fakultas @update
+    deleteFakultas(
+        id:ID!
+    ): Fakultas @delete
+}

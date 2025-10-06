@@ -1,0 +1,41 @@
+type User {
+    id: ID!
+    email: String
+    token: String
+    created_at: String
+    updated_at: String
+
+    role: Role @belongsTo
+    mahasiswa: Mahasiswa @hasOne
+    dosen: Dosen @hasOne
+}
+
+extend type Query @middleware(checks: ["App\\Http\\Middleware\\ValidateToken"]) {
+    me: User @field(resolver: "App\\GraphQL\\Queries\\UserQuery@me")
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateToken"]){
+    updateUserPassword(
+        password_old: String!
+        password_new: String! @hash
+    ): Boolean @field(resolver: "UserMutator@updateUserPassword")
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    updateUser(
+        id: ID
+        email: String,
+        password: String,
+        nama: String,
+        no_induk: String,
+        jurusan_id: Int,
+        kelas_id: Int,
+    ): Boolean @field(resolver: "UserMutator@updateUser")
+}
+
+extend type Mutation {
+    resetPassword(
+        username: String
+        pesan: String
+    ): Boolean @field(resolver: "AuthMutator@resetPassword")
+}

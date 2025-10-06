@@ -1,0 +1,73 @@
+"A date string with format `Y-m-d`, e.g. `2011-05-23`."
+scalar Date @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Date")
+
+"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+scalar Upload @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Upload")
+
+type Query {
+    # bacth result
+    users(limit: Int): [User] @all
+    roles: [Role] @all
+    dosens(limit: Int): [Dosen] @all
+    mahasiswas(limit: Int): [Mahasiswa] @all
+    submisis(limit: Int): [Submisi] @all
+    kelass: [Kelas] @all
+    kegiatans: [Kegiatan] @all
+    jurusans: [Jurusan] @all
+    fakultass: [Fakultas] @all
+    rubriks: [Rubrik] @all
+    indikators: [Indikator] @all 
+    tipe_submisis: [TipeSubmisi] @all
+    nilai_totals(limit: Int): [NilaiTotal] @all
+    dosen_kelass: [DosenKelas] @all
+    due_dates: [DueDate] @all
+
+    # condition result
+    user(id: ID! @eq): User @find
+    role(id: ID! @eq): Role @find
+    dosen(id: ID! @eq): Dosen @find
+    mahasiswa(id: ID! @eq): Mahasiswa @find
+    submisi(id: ID! @eq): Submisi @find
+    kelas(id: ID! @eq): Kelas @find
+    kegiatan(id: ID! @eq): Kegiatan @find
+    jurusan(id: ID! @eq): Jurusan @find
+    fakultas(id: ID! @eq): Fakultas @find
+    rubrik(id: ID! @eq): Rubrik @find
+    indikator(id: ID! @eq): Indikator @find
+    tipe_submisi(id: ID! @eq): TipeSubmisi @find
+    nilai_total(id: ID! @eq): NilaiTotal @find
+    dosen_kelas(kelas_id:Int @eq, dosen_id:Int @eq): [DosenKelas] @all
+    due_date(role_id: Int @eq): DueDate @find
+}
+
+type Mutation {
+    # User & auth section
+    addUser(
+        role_id: Int,
+        email: String!,
+        password: String! @hash
+    ): User @create
+    login(email: String, password: String): loginPayload @field(resolver: "AuthMutator@login")
+}
+
+type loginPayload {
+    token: String
+    user: User
+}
+
+#import type/*.graphql
+
+
+
+
+
+
+
+
+
+
+
+
+

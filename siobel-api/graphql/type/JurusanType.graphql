@@ -1,0 +1,28 @@
+type Jurusan {
+    id: ID!
+    nama: String
+    created_at: String
+    updated_at: String
+
+    fakultas: Fakultas @belongsTo
+    kelas: [Kelas] @hasMany
+    dosen: [Dosen] @hasMany
+    mahasiswa: [Mahasiswa] @hasMany
+}
+
+extend type Mutation @middleware(checks: ["App\\Http\\Middleware\\ValidateAdmin"]){
+    addJurusan(
+        fakultas_id: ID!,
+        kode: String,
+        nama: String!
+    ): Jurusan @create
+    updateJurusan(
+        id: ID!,
+        fakultas_id: ID!,
+        kode: String,
+        nama: String!
+    ): Jurusan @update
+    deleteJurusan(
+        id:ID!
+    ): Jurusan @delete
+}
